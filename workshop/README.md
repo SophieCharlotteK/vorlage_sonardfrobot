@@ -1,6 +1,6 @@
 # Robotik-Workshop – micro:bit Vorlagenimport
 
-Prototyp v0.1. Eine mobile, statische Kursseite, die das unveränderte MakeCode-Universal-HEX der Vorlage Sonar + DFRobot bereitstellt. Keine Anmeldung, kein Backend, keine externen Skripte oder Tracking. MakeCode und die App benötigen ggf. eine Internetverbindung.
+Prototyp v0.2.1. Eine mobile, statische Kursseite, die das unveränderte MakeCode-Universal-HEX der Vorlage Sonar + DFRobot bereitstellt. Keine Anmeldung, kein Backend, keine externen Skripte oder Tracking. MakeCode und die App benötigen ggf. eine Internetverbindung.
 
 ## Lokal starten
 
@@ -34,9 +34,11 @@ python tools/generate_qr.py https://sophiecharlottek.github.io/vorlage_sonardfro
 - **iOS/iPadOS:** Die Seite lädt die HEX-Datei vorab, prüft die Dateigröße sowie SHA-256 (wenn Web Crypto verfügbar ist) und erzeugt einen Link `microbithex://?data:application/x-microbit-hex;base64,...` entsprechend MakeCode. Der Nutzer klickt den Link selbst (keine automatische Weiterleitung, kein iframe). Der Link enthält die komplette Datei und ist ungefähr 1,75 Mio. Zeichen lang. Browser/OS können ihn blockieren. Der Erfolg kann von JavaScript nicht festgestellt werden. Fallback: Datei über Chrome herunterladen und in der micro:bit-App öffnen, oder MakeCode in Chrome öffnen und Download → Download → Öffnen wählen.
 - **Android:** Unveränderte `.hex` herunterladen, in Downloads öffnen und die micro:bit-App auswählen. Falls nötig das Dateimenü „Öffnen mit“ oder „Teilen“ verwenden. Die Android-App registriert Intent-Filter für HEX-Dateien; normale HTTPS-Projektlinks sind kein App-Einstieg. Chrome erlaubt `.hex` nicht über Web Share, weshalb kein JavaScript-Dateifreigabeversuch eingebaut ist. Es gibt keinen garantierten direkten App-Start vom Browser.
 - **Desktop:** MakeCode-Webeditor oder Datei-Download; Übertragung über USB.
-- **Alternativ:** Vorlagenlink kopieren und in der App unter Create Code → Startseite → Importieren → URL importieren ausprobieren. Dieser Weg ist in der konkreten nativen App noch nicht verifiziert.
+- **Option 2 – Link-Import in der App:** Auf der Kursseite den Vorlagenlink kopieren, die micro:bit-App öffnen, Create Code / Code erstellen wählen und ggf. über das Haus-Symbol zur MakeCode-Startseite wechseln. Importieren → URL importieren auswählen, Link einfügen und bestätigen. Anschließend die Blöcke bearbeiten und über Download per Bluetooth übertragen. Beide Kopierbuttons verwenden die URL des jeweils gewählten Projekts und bieten ein manuelles Kopierfeld als Fallback. Falls der URL-Import in der installierten App-Version nicht verfügbar ist, Option 1 verwenden. Ein nativer Gerätetest steht weiterhin aus.
 
 Die Vorlage bleibt beim Download unverändert. Der Import sollte die Blöcke einschließlich Erweiterungen wiederherstellen, muss aber auf realen Geräten geprüft werden. Je nach App-Version kann ein erneutes Laden der Erweiterungen nötig sein.
+
+Der Button „In MakeCode öffnen (Browser, nicht App)“ öffnet ausschließlich den Webeditor. Für die Bluetooth-Übertragung in der nativen App bitte Option 1 oder Option 2 verwenden.
 
 ## Weitere Vorlagen
 
@@ -50,6 +52,7 @@ Eine regulär aus MakeCode exportierte HEX-Datei unter `projects/<ordner>/` able
 | Betriebssystem automatisch erkannt | offen | offen | offen |
 | Direktaufruf (iOS) / Datei öffnen (Android) | offen | offen | offen |
 | Fallback über Downloads bzw. Chrome | offen | offen | offen |
+| Option 2: Link kopieren und in der App über URL importieren | offen | offen | offen |
 | Sonar und Motor-Blöcke im Editor vorhanden | offen | offen | offen |
 | Projekt ändern, Editor verlassen und unter My Programs wiederfinden | offen | offen | offen |
 | Änderung per Bluetooth übertragen | offen | offen | offen |
@@ -72,4 +75,4 @@ Kein Live-Test auf Android/iOS durchgeführt. Testcode für statische Dateien un
 - `node --check app.js` und `node tests/test_logic.cjs`: erfolgreich. Die Node-Tests simulieren DOM, Browser-API und Netzwerk, testen Plattformwahl, Fallbacks, Zwischenablage und Base64-Rundlauf der vollständigen HEX-Datei. Der Deep Link umfasst 1.751.110 Zeichen.
 - QR-Generator: PNG- und SVG-Ausgabe mit einer Testadresse erfolgreich erzeugt. Die Test-QR-Codes werden nicht mitgeliefert.
 - Ein zusätzlicher Playwright-Browsertest (`python tests/test_prototype.py`) wurde vorbereitet, konnte in der Entwicklungsumgebung wegen gesperrter localhost-Navigation nicht ausgeführt werden. Auf einem eigenen Rechner ist er unabhängig ausführbar.
-- Native App-Übergabe, Speicherung unter „My Programs“ und BLE-Übertragung: offen. Der Prototyp ist noch nicht veröffentlicht.
+- Native App-Übergabe, Speicherung unter „My Programs“ und BLE-Übertragung: offen. Die Version 0.1 wurde bereits über GitHub Pages veröffentlicht; Version 0.2 ergänzt Option 2 und muss noch hochgeladen werden.

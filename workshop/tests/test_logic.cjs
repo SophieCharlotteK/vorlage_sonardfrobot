@@ -78,6 +78,10 @@ async function simulate({ua, platform='Linux', touch=0, failed=false, query='', 
   console.log('PASS iOS failed prefetch uses file fallback');
   const pc=await simulate({ua:'Desktop',query:'?projekt=missing'});
   assert.equal(pc.$('primary').href,project.editorUrl);
+  assert.equal(pc.$('primary').children[0], 'In MakeCode öffnen (Browser, nicht App)');
+  assert.ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('In MakeCode öffnen (Browser, nicht App)'));
+  assert.ok(pc.$('primary-note').textContent.includes('nicht die micro:bit-App'));
+  console.log('PASS browser label explicitly distinguishes native app');
   assert.ok(pc.$('status').textContent.includes('nicht gefunden'));
   await pc.$('copy').events.click();
   assert.equal(pc.getCopied(),project.shareUrl);
@@ -85,6 +89,15 @@ async function simulate({ua, platform='Linux', touch=0, failed=false, query='', 
   await noClip.$('copy').events.click();
   assert.equal(noClip.$('copy-fallback').hidden,false);
   assert.equal(noClip.$('copy-fallback').value,project.shareUrl);
-  console.log('PASS project fallback, clipboard copy and manual copy fallback');
+  await android.$('copy-option').events.click();
+  assert.equal(android.getCopied(),project.shareUrl);
+  assert.equal(android.$('copy-option-status').hidden,false);
+  assert.ok(android.$('copy-option-status').textContent.includes('kopiert'));
+  assert.ok(android.$('option-one-title').textContent.includes('HEX-Datei'));
+  await noClip.$('copy-option').events.click();
+  assert.equal(noClip.$('copy-option-fallback').hidden,false);
+  assert.equal(noClip.$('copy-option-fallback').value,project.shareUrl);
+  assert.equal(noClip.$('copy-option-status').hidden,false);
+  console.log('PASS project fallback and both copy buttons, including manual copy fallback');
   console.log(`Deep-link length: ${ios.$('primary').href.length} characters`);
 })().catch(err=>{console.error(err);process.exitCode=1;});

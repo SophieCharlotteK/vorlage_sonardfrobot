@@ -1,4 +1,4 @@
-/* Robotik-Workshop v0.1. Static site; no build tools required.
+/* Robotik-Workshop v0.2.1. Static site; no build tools required.
  * Serve with python -m http.server 8000, or GitHub Pages over HTTPS.
  * iOS custom-scheme handoff is experimental. Never infer app import success.
  */
@@ -110,8 +110,8 @@
       $('primary-note').textContent='Danach: Downloads → Datei öffnen → micro:bit auswählen.';
     } else {
       primary.href=project.editorUrl;
-      label(primary,'In MakeCode öffnen','↗');
-      $('primary-note').textContent='Am Computer kannst du deinen micro:bit per USB programmieren.';
+      label(primary,'In MakeCode öffnen (Browser, nicht App)','↗');
+      $('primary-note').textContent='Öffnet den Webeditor, nicht die micro:bit-App. Am Computer kannst du deinen micro:bit per USB programmieren.';
     }
     $('diagnostics').textContent=`Modus: ${platform} · HEX: ${project.sizeBytes.toLocaleString('de-DE')} Bytes` + (prepared.uri && prepared.key === project.hex ? ` · Deep Link: ${prepared.uri.length.toLocaleString('de-DE')} Zeichen (experimentell).` : '.') + ' · Kein physischer Gerätetest durchgeführt.';
   }
@@ -124,11 +124,15 @@
     $('browser').href=project.editorUrl;
     $('copy-fallback').value=project.shareUrl;
     $('copy-fallback').hidden=true;
+    $('copy-option-fallback').value=project.shareUrl;
+    $('copy-option-fallback').hidden=true;
+    $('copy-option-status').hidden=true;
+    $('option-one-title').textContent=platform==='ios'?'Vorlage direkt in der App öffnen':platform==='android'?'HEX-Datei herunterladen und in der App öffnen':'Vorlage in MakeCode am PC öffnen';
     switchButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.platform===platform)));
     $('steps').replaceChildren(...instructions[platform].map(x=>{const li=document.createElement('li');li.textContent=x;return li;}));
     $('app-store').href=appLinks[platform];
     $('app-store').textContent=platform==='desktop'?'Offizielle USB-Anleitung ↗':'micro:bit-App installieren ↗';
-    const help = platform==='ios' ? 'Falls der Direktaufruf nicht klappt: Öffne diese Webseite in Chrome. Tippe auf „HEX-Datei speichern“ und wähle anschließend im Dateimenü die micro:bit-App. Alternativ: „In MakeCode öffnen“ → Download → Download → Öffnen (in Chrome).' : platform==='android' ? 'Öffne die HEX-Datei in der Dateien-App unter Downloads. Wähle micro:bit unter „Öffnen mit“ oder „Teilen“. Falls sie nicht angezeigt wird, prüfe, ob die aktuelle micro:bit-App installiert ist.' : 'Wenn du die Datei in MakeCode öffnen möchtest, wähle auf der Startseite Importieren → Datei importieren.';
+    const help = platform==='ios' ? 'Falls der Direktaufruf nicht klappt: Öffne diese Webseite in Chrome. Tippe auf „HEX-Datei speichern“ und wähle anschließend im Dateimenü die micro:bit-App. Alternativ: „In MakeCode öffnen (Browser, nicht App)“ → Download → Download → Öffnen (in Chrome).' : platform==='android' ? 'Öffne die HEX-Datei in der Dateien-App unter Downloads. Wähle micro:bit unter „Öffnen mit“ oder „Teilen“. Falls sie nicht angezeigt wird, prüfe, ob die aktuelle micro:bit-App installiert ist.' : 'Wenn du die Datei in MakeCode öffnen möchtest, wähle auf der Startseite Importieren → Datei importieren.';
     const p=document.createElement('p');p.textContent=help;
     const q=document.createElement('p');q.textContent='Alternativ in der micro:bit-App: Create Code → Startseite → Importieren → URL importieren (falls verfügbar). Verwende den kopierten Vorlagenlink.';
     $('help-text').replaceChildren(p,q);
@@ -144,16 +148,25 @@
     }
   });
   switchButtons.forEach(b=>b.addEventListener('click',()=>{platform=b.dataset.platform;showStatus('');render();}));
-  $('copy').addEventListener('click',async ()=>{
+  /** Both copy buttons use the selected project's URL, with local accessible feedback. */
+  async function copyProjectLink(fieldId, statusId) {
+    const field=$(fieldId);
+    const status=$(statusId);
     try {
       if (!navigator.clipboard?.writeText) throw new Error('Clipboard API nicht verfügbar');
       await navigator.clipboard.writeText(project.shareUrl);
-      showStatus('Vorlagenlink kopiert. Du kannst ihn in der micro:bit-App unter „URL importieren“ einfügen.');
+      field.hidden=true;
+      status.textContent='Vorlagenlink kopiert! Öffne jetzt die micro:bit-App und folge Option 2.';
     } catch (error) {
-      const field=$('copy-fallback');field.hidden=false;field.focus();field.select();
-      showStatus('Kopiere den angezeigten Link manuell.');
+      field.value=project.shareUrl;
+      field.hidden=false;field.focus();field.select();
+      status.textContent='Kopiere den angezeigten Link manuell und folge Option 2.';
     }
-  });
+    status.classList.toggle('error',false);
+    status.hidden=false;
+  }
+  $('copy').addEventListener('click',()=>copyProjectLink('copy-fallback','status'));
+  $('copy-option').addEventListener('click',()=>copyProjectLink('copy-option-fallback','copy-option-status'));
   /** Load multiple projects and use ?projekt=<id> for worksheet-specific QR links. */
   async function init() {
     try {
