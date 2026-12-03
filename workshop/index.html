@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6f1">
+  <title>Robotik-Workshop | micro:bit</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top"><span class="brand-mark" aria-hidden="true">▦</span><span>ROBOTIK<span class="muted"> / WORKSHOP</span></span><span class="version">TEST 01</span></header>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">PROGRAMMIEREN · AUSPROBIEREN · VERBESSERN</p>
+      <h1 id="page-title">Dein Roboter.<br>Dein Programm.</h1>
+      <p>Öffne die Vorlage auf deinem Smartphone und programmiere deinen micro:bit.</p>
+    </section>
+    <nav id="project-list" aria-label="Weitere Vorlagen" hidden></nav>
+    <article class="project" aria-labelledby="project-title">
+      <div class="hero">
+        <div><p class="eyebrow">VORLAGE <span id="project-number">01</span></p><h2 id="project-title">Sonar + DFRobot</h2><p id="project-description">Startprojekt für den Roboter mit Ultraschallsensor und Motorsteuerung.</p><div id="extensions" class="tags"><span>Sonar</span><span>DFRobot Motor</span></div></div>
+        <svg class="robot" viewBox="0 0 170 150" role="img" aria-label="Schematischer Roboter mit zwei Rädern und Ultraschallsensor">
+          <rect x="34" y="36" width="102" height="106" rx="13" fill="#d5e0d5" stroke="#263c33" stroke-width="2"/>
+          <rect x="17" y="65" width="23" height="56" rx="7" fill="#263c33"/><rect x="130" y="65" width="23" height="56" rx="7" fill="#263c33"/>
+          <path d="M22 76h13m-13 12h13m-13 12h13m-13 12h13m100-36h13m-13 12h13m-13 12h13m-13 12h13" stroke="#a5b8aa" stroke-width="2"/>
+          <rect x="47" y="15" width="76" height="32" rx="6" fill="#2e7662" stroke="#263c33" stroke-width="2"/>
+          <circle cx="65" cy="31" r="11" fill="#e6ece5" stroke="#263c33" stroke-width="2"/><circle cx="105" cy="31" r="11" fill="#e6ece5" stroke="#263c33" stroke-width="2"/>
+          <circle cx="65" cy="31" r="6" fill="#99aba5"/><circle cx="105" cy="31" r="6" fill="#99aba5"/>
+          <rect x="51" y="65" width="68" height="55" rx="5" fill="#263c33"/><rect x="69" y="73" width="32" height="32" rx="3" fill="#172821"/>
+          <g fill="#52685d"><path d="M74 78h4v4h-4zm8 0h4v4h-4zm8 0h4v4h-4zm-16 8h4v4h-4zm8 0h4v4h-4zm8 0h4v4h-4zm-16 8h4v4h-4zm8 0h4v4h-4zm8 0h4v4h-4z"/></g><g fill="#ef7952"><rect x="74" y="78" width="4" height="4" rx="1"/><rect x="90" y="78" width="4" height="4" rx="1"/><rect x="82" y="94" width="4" height="4" rx="1"/><rect x="74" y="86" width="4" height="4" rx="1"/><rect x="90" y="86" width="4" height="4" rx="1"/></g>
+          <path d="M57 114h56" stroke="#d7b867" stroke-width="6" stroke-dasharray="5 5"/>
+        </svg>
+      </div>
+      <div class="actions">
+        <div class="device-row"><span class="small-label">Dein Gerät</span><div class="switch" role="group" aria-label="Betriebssystem wählen"><button type="button" data-platform="ios" aria-pressed="false">iPhone / iPad</button><button type="button" data-platform="android" aria-pressed="false">Android</button><button type="button" data-platform="desktop" aria-pressed="false">PC</button></div></div>
+        <div id="primary-area">
+          <a id="primary" class="button primary" href="projects/01-sonar-dfrobot/microbit-Vorlage_SonarDFrobot.hex" download>HEX-Datei herunterladen <span aria-hidden="true">↓</span></a>
+          <p id="primary-note" class="hint">Öffne die Datei anschließend in der micro:bit-App.</p>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite" hidden></p>
+        <div class="secondary-actions">
+          <a id="download" class="button secondary" href="projects/01-sonar-dfrobot/microbit-Vorlage_SonarDFrobot.hex" download>HEX-Datei speichern <span aria-hidden="true">↓</span></a>
+          <a id="browser" class="button secondary" href="https://makecode.microbit.org/#pub:_Kuoarcea6M3i">In MakeCode öffnen <span aria-hidden="true">↗</span></a>
+          <button type="button" id="copy" class="button text-button">Vorlagenlink kopieren <span aria-hidden="true">⧉</span></button>
+          <input id="copy-fallback" aria-label="Vorlagenlink zum manuellen Kopieren" readonly hidden>
+        </div>
+      </div>
+    </article>
+    <section class="instructions" aria-labelledby="steps-title"><h2 id="steps-title">So geht’s weiter</h2><ol id="steps"><li>Installiere die micro:bit-App.</li><li>Lade die HEX-Datei herunter und öffne sie in der App.</li><li>Bearbeite die Blöcke und übertrage das Programm per Bluetooth.</li></ol><a id="app-store" class="inline-link" href="https://microbit.org/get-started/user-guide/mobile/">micro:bit-App installieren ↗</a></section>
+    <details class="help"><summary>Die App öffnet sich nicht?</summary><div id="help-text"><p>Öffne die heruntergeladene Datei in der Dateien-App deines Geräts und wähle micro:bit aus. Alternativ kannst du den Vorlagenlink in MakeCode innerhalb der micro:bit-App unter „Importieren“ → „URL importieren“ ausprobieren.</p></div><p><a href="https://microbit.org/get-started/user-guide/mobile/">Offizielle Hilfe für Mobilgeräte ↗</a></p></details>
+    <details class="help"><summary>Testinformationen (für Kursleitung)</summary><div><p id="diagnostics">Der direkte App-Aufruf ist noch nicht auf realen Mobilgeräten getestet.</p><p>Die Webseite meldet keinen erfolgreichen Import. Bitte kontrolliere die Blöcke und die Bluetooth-Übertragung in der App selbst.</p></div></details>
+    <noscript><p>JavaScript ist deaktiviert. Verwende den HEX-Download oder den MakeCode-Link oben.</p></noscript>
+  </main>
+  <footer>Robotik-Workshop · Prototyp v0.1 · Unabhängige Kursseite</footer>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "projects": [
+    {
+      "id": "sonar-dfrobot",
+      "number": "01",
+      "title": "Sonar + DFRobot",
+      "description": "Startprojekt für den Roboter mit Ultraschallsensor und Motorsteuerung.",
+      "extensions": [
+        "Sonar",
+        "DFRobot Motor"
+      ],
+      "hex": "projects/01-sonar-dfrobot/microbit-Vorlage_SonarDFrobot.hex",
+      "filename": "microbit-Vorlage_SonarDFrobot.hex",
+      "shareUrl": "https://makecode.microbit.org/_Kuoarcea6M3i",
+      "editorUrl": "https://makecode.microbit.org/#pub:_Kuoarcea6M3i",
+      "sizeBytes": 1313292,
+      "sha256": "1fa51297c9bd950ef6d2f4d5daa2113c0acffb5dd14223c7a6e7ceed0f85c6e6"
+    }
+  ]
+}
